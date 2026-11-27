@@ -1,0 +1,410 @@
+const dotenv = require('dotenv');
+const connectDB = require('./config/db');
+const Category = require('./models/Category');
+const Product = require('./models/Products');
+
+dotenv.config();
+
+const categories = [
+  {
+    name: 'Electronics',
+    description: 'Minimalist audio, smart devices, and everyday tech essentials.',
+    productTypes: ['Audio', 'Smart Devices', 'Mobile Accessories', 'Computer Accessories'],
+  },
+  {
+    name: 'Fashion',
+    description: 'Timeless wardrobe staples, structured bags, and refined accessories.',
+    productTypes: ['Clothing', 'Bags', 'Footwear', 'Accessories'],
+  },
+  {
+    name: 'Home & Living',
+    description: 'Warm, curated accents for serene everyday living spaces.',
+    productTypes: ['Home Decor', 'Kitchen', 'Lighting', 'Storage'],
+  },
+  {
+    name: 'Beauty & Personal Care',
+    description: 'Botanical skincare, gentle haircare, and daily self-care rituals.',
+    productTypes: ['Skincare', 'Haircare', 'Makeup', 'Personal Care'],
+  },
+  {
+    name: 'Stationery',
+    description: 'Crafted journals, smooth pens, and thoughtful desk companions.',
+    productTypes: ['Notebooks', 'Pens', 'Art Supplies', 'Desk Accessories'],
+  },
+];
+
+const products = [
+  // ================= 1. ELECTRONICS (7 Products) =================
+  {
+    name: 'Aura Noise-Cancelling Wireless Headphones',
+    description: 'Plush memory-foam over-ear headphones in warm champagne finish with 35-hour battery life.',
+    price: 4999,
+    category: 'Electronics',
+    productType: 'Audio',
+    imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80',
+    stockQuantity: 18,
+    isTrending: true,
+    isBestSeller: true,
+  },
+  {
+    name: 'Lumina Smart Ambient Desk Clock',
+    description: 'Minimalist wooden LED smart clock with wireless charging pad and gentle sunrise alarm.',
+    price: 2499,
+    category: 'Electronics',
+    productType: 'Smart Devices',
+    imageUrl: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=800&q=80',
+    stockQuantity: 22,
+    isNewArrival: true,
+  },
+  {
+    name: 'Minimalist Aluminum Laptop Stand',
+    description: 'Ergonomic anodized desk riser crafted for clean workspace posture and airflow.',
+    price: 1899,
+    category: 'Electronics',
+    productType: 'Computer Accessories',
+    imageUrl: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800&q=80',
+    stockQuantity: 25,
+    isNewArrival: true,
+  },
+  {
+    name: 'MagSafe Matte Slim Power Bank 10000mAh',
+    description: 'Ultra-thin magnetic wireless charger in soft blush matte finish for all-day portability.',
+    price: 2199,
+    category: 'Electronics',
+    productType: 'Mobile Accessories',
+    imageUrl: 'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=800&q=80',
+    stockQuantity: 30,
+    isTrending: true,
+  },
+  {
+    name: 'Acoustic Fabric Bluetooth Mini Speaker',
+    description: 'Warm woven-fabric portable speaker delivering rich 360-degree room-filling sound.',
+    price: 3299,
+    category: 'Electronics',
+    productType: 'Audio',
+    imageUrl: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800&q=80',
+    stockQuantity: 15,
+    isBestSeller: true,
+  },
+  {
+    name: 'Silent-Click Wireless Ergonomic Mouse',
+    description: 'Whisper-quiet dual-mode Bluetooth mouse with sculpted palm support in warm ivory.',
+    price: 1299,
+    category: 'Electronics',
+    productType: 'Computer Accessories',
+    imageUrl: 'https://images.unsplash.com/photo-1527814050087-3793815479db?w=800&q=80',
+    stockQuantity: 40,
+  },
+  {
+    name: 'Braided Fast-Charge USB-C Cable Duo',
+    description: 'Tangle-free woven nylon 60W charging cables in burgundy and sand with leather strap.',
+    price: 699,
+    category: 'Electronics',
+    productType: 'Mobile Accessories',
+    imageUrl: 'https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&q=80',
+    stockQuantity: 55,
+  },
+
+  // ================= 2. FASHION (7 Products) =================
+  {
+    name: 'Structured Vegan Leather Tote Bag',
+    description: 'Spacious burgundy everyday carryall with gold-tone hardware and inner laptop sleeve.',
+    price: 3499,
+    category: 'Fashion',
+    productType: 'Bags',
+    imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=800&q=80',
+    stockQuantity: 12,
+    isTrending: true,
+    isBestSeller: true,
+  },
+  {
+    name: 'Relaxed Organic Linen Button-Down Shirt',
+    description: 'Breathable ivory pure linen shirt tailored for effortless everyday sophistication.',
+    price: 2299,
+    category: 'Fashion',
+    productType: 'Clothing',
+    imageUrl: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80',
+    stockQuantity: 24,
+    isNewArrival: true,
+  },
+  {
+    name: 'Suede Penny Loafers in Espresso',
+    description: 'Handcrafted cushioned suede slip-on loafers built for all-day comfort and polish.',
+    price: 3899,
+    category: 'Fashion',
+    productType: 'Footwear',
+    imageUrl: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?w=800&q=80',
+    stockQuantity: 14,
+    isBestSeller: true,
+  },
+  {
+    name: 'Cashmere Blend Draped Scarf',
+    description: 'Soft dusty-rose woven wrap for effortless layering across seasons.',
+    price: 1499,
+    category: 'Fashion',
+    productType: 'Accessories',
+    imageUrl: 'https://images.unsplash.com/photo-1520903920243-00d872a2d1c9?w=800&q=80',
+    stockQuantity: 30,
+    isNewArrival: false,
+  },
+  {
+    name: 'Minimalist Crossbody Saddle Bag',
+    description: 'Compact structured crossbody bag with magnetic flap closure and adjustable strap.',
+    price: 2599,
+    category: 'Fashion',
+    productType: 'Bags',
+    imageUrl: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80',
+    stockQuantity: 19,
+    isTrending: true,
+  },
+  {
+    name: 'High-Waist Tailored Wide-Leg Trousers',
+    description: 'Fluid drape trousers in warm taupe with concealed clasp and deep side pockets.',
+    price: 2699,
+    category: 'Fashion',
+    productType: 'Clothing',
+    imageUrl: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
+    stockQuantity: 20,
+  },
+  {
+    name: 'Classic Tortoiseshell Acetate Sunglasses',
+    description: 'UV400 polarized lenses housed in lightweight hand-polished acetate frames.',
+    price: 1699,
+    category: 'Fashion',
+    productType: 'Accessories',
+    imageUrl: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80',
+    stockQuantity: 28,
+  },
+
+  // ================= 3. HOME & LIVING (7 Products) =================
+  {
+    name: 'Artisan Matte Ceramic Vase Set',
+    description: 'Hand-finished ivory stoneware vases designed for dried botanicals or fresh stems.',
+    price: 1799,
+    category: 'Home & Living',
+    productType: 'Home Decor',
+    imageUrl: 'https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?w=800&q=80',
+    stockQuantity: 20,
+    isTrending: true,
+  },
+  {
+    name: 'Warm Amber Glass Table Lamp',
+    description: 'Dimmable bedside accent lamp casting a soft, cozy evening glow.',
+    price: 2799,
+    category: 'Home & Living',
+    productType: 'Lighting',
+    imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=800&q=80',
+    stockQuantity: 10,
+    isBestSeller: true,
+  },
+  {
+    name: 'Stoneware Pour-Over Coffee Carafe Set',
+    description: 'Ribbed ceramic dripper and matching server crafted for slow morning brews.',
+    price: 1599,
+    category: 'Home & Living',
+    productType: 'Kitchen',
+    imageUrl: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80',
+    stockQuantity: 25,
+    isNewArrival: true,
+  },
+  {
+    name: 'Woven Seagrass & Cotton Storage Basket',
+    description: 'Collapsible handwoven floor basket for throws, magazines, or indoor planters.',
+    price: 1199,
+    category: 'Home & Living',
+    productType: 'Storage',
+    imageUrl: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80',
+    stockQuantity: 32,
+  },
+  {
+    name: 'Acacia Wood & Marble Serving Board',
+    description: 'Two-tone artisanal platter ideal for hosting, grazing boards, or kitchen styling.',
+    price: 1399,
+    category: 'Home & Living',
+    productType: 'Kitchen',
+    imageUrl: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=800&q=80',
+    stockQuantity: 18,
+    isBestSeller: true,
+  },
+  {
+    name: 'Bouclé Textured Throw Cushion Cover Pair',
+    description: 'Ultra-soft ivory bouclé pillow covers with hidden zip closure (18x18 inches).',
+    price: 999,
+    category: 'Home & Living',
+    productType: 'Home Decor',
+    imageUrl: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&q=80',
+    stockQuantity: 40,
+  },
+  {
+    name: 'Borosilicate Glass Pantry Jar Trio',
+    description: 'Airtight bamboo-lid glass canisters for tea, coffee beans, and dry staples.',
+    price: 1249,
+    category: 'Home & Living',
+    productType: 'Storage',
+    imageUrl: 'https://images.unsplash.com/photo-1584473457406-6240486418e9?w=800&q=80',
+    stockQuantity: 26,
+    isNewArrival: true,
+  },
+
+  // ================= 4. BEAUTY & PERSONAL CARE (7 Products) =================
+  {
+    name: 'Damask Rose & Hyaluronic Hydrating Serum',
+    description: 'Lightweight botanical facial serum that restores moisture and natural radiance.',
+    price: 1199,
+    category: 'Beauty & Personal Care',
+    productType: 'Skincare',
+    imageUrl: 'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&q=80',
+    stockQuantity: 40,
+    isTrending: true,
+    isNewArrival: true,
+  },
+  {
+    name: 'Velvet Matte Lip & Cheek Tint',
+    description: 'Nourishing rosewood tint formulated with shea butter and vitamin E.',
+    price: 699,
+    category: 'Beauty & Personal Care',
+    productType: 'Makeup',
+    imageUrl: 'https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=800&q=80',
+    stockQuantity: 35,
+    isBestSeller: true,
+  },
+  {
+    name: 'Cold-Pressed Argan & Rosemary Hair Elixir',
+    description: 'Silicone-free restorative hair oil for frizz control, shine, and scalp nourishment.',
+    price: 949,
+    category: 'Beauty & Personal Care',
+    productType: 'Haircare',
+    imageUrl: 'https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=800&q=80',
+    stockQuantity: 28,
+    isBestSeller: true,
+  },
+  {
+    name: 'Sandalwood & Vetiver Whipped Body Butter',
+    description: 'Rich slow-whipped botanical body cream that melts effortlessly into dry skin.',
+    price: 849,
+    category: 'Beauty & Personal Care',
+    productType: 'Personal Care',
+    imageUrl: 'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=800&q=80',
+    stockQuantity: 30,
+  },
+  {
+    name: 'Chamomile & Oat Gentle Cream Cleanser',
+    description: 'pH-balanced soothing daily face wash suitable for sensitive and dry skin.',
+    price: 649,
+    category: 'Beauty & Personal Care',
+    productType: 'Skincare',
+    imageUrl: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=800&q=80',
+    stockQuantity: 45,
+  },
+  {
+    name: 'Luminous Dewy Skin Tint SPF 30',
+    description: 'Sheer breathable mineral tint with niacinamide for a natural second-skin finish.',
+    price: 1299,
+    category: 'Beauty & Personal Care',
+    productType: 'Makeup',
+    imageUrl: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=800&q=80',
+    stockQuantity: 22,
+    isTrending: true,
+  },
+  {
+    name: 'Mulberry Silk Heatless Curl Ribbon Set',
+    description: '100% pure mulberry silk curling rod with matching scrunchies in dusty rose.',
+    price: 1099,
+    category: 'Beauty & Personal Care',
+    productType: 'Haircare',
+    imageUrl: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=80',
+    stockQuantity: 19,
+    isNewArrival: true,
+  },
+
+  // ================= 5. STATIONERY (7 Products) =================
+  {
+    name: 'Linen-Bound Dot Grid Hardcover Journal',
+    description: '120gsm ivory fountain-pen-friendly pages bound in textured blush linen.',
+    price: 599,
+    category: 'Stationery',
+    productType: 'Notebooks',
+    imageUrl: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=800&q=80',
+    stockQuantity: 50,
+    isNewArrival: true,
+    isBestSeller: true,
+  },
+  {
+    name: 'Brushed Brass Rollerball Pen',
+    description: 'Weighted solid brass pen with smooth German black gel ink refill.',
+    price: 899,
+    category: 'Stationery',
+    productType: 'Pens',
+    imageUrl: 'https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=800&q=80',
+    stockQuantity: 28,
+    isTrending: true,
+  },
+  {
+    name: 'Walnut Wood Modular Desk Organizer',
+    description: 'Hand-oiled solid walnut tray with slots for pens, cards, and sticky notes.',
+    price: 1499,
+    category: 'Stationery',
+    productType: 'Desk Accessories',
+    imageUrl: 'https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?w=800&q=80',
+    stockQuantity: 16,
+    isBestSeller: true,
+  },
+  {
+    name: 'Botanical Gouache Paint Set (24 Shades)',
+    description: 'Highly pigmented opaque watercolor-gouache pans in a portable travel tin.',
+    price: 1199,
+    category: 'Stationery',
+    productType: 'Art Supplies',
+    imageUrl: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80',
+    stockQuantity: 24,
+    isTrending: true,
+  },
+  {
+    name: 'Undated Weekly Desk Planner Pad',
+    description: '52 tear-off thick cream sheets for weekly priorities, habits, and notes.',
+    price: 449,
+    category: 'Stationery',
+    productType: 'Notebooks',
+    imageUrl: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80',
+    stockQuantity: 60,
+  },
+  {
+    name: 'Pastel Fine-Tip Gel Pen Set (Set of 6)',
+    description: '0.5mm quick-dry archival ink pens in muted burgundy, sage, taupe, and rose.',
+    price: 399,
+    category: 'Stationery',
+    productType: 'Pens',
+    imageUrl: 'https://images.unsplash.com/photo-1568205612837-017257d2310a?w=800&q=80',
+    stockQuantity: 65,
+    isNewArrival: true,
+  },
+  {
+    name: 'Cold-Pressed Cotton Watercolor Sketchbook',
+    description: '300gsm 100% cotton acid-free paper pad ideal for watercolor and ink washes.',
+    price: 799,
+    category: 'Stationery',
+    productType: 'Art Supplies',
+    imageUrl: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=800&q=80',
+    stockQuantity: 30,
+  },
+];
+
+const seedData = async () => {
+  try {
+    await connectDB();
+
+    await Category.deleteMany({});
+    await Product.deleteMany({});
+
+    await Category.insertMany(categories);
+    await Product.insertMany(products);
+
+    console.log(`ELZORA Seeded Successfully: ${categories.length} Categories & ${products.length} Products!`);
+    process.exit(0);
+  } catch (error) {
+    console.error(`Seeding Error: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+seedData();

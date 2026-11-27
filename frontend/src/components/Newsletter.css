@@ -1,0 +1,42 @@
+
+.newsletter-form {
+  width: 100%;
+  max-width: 350px;
+}
+
+.newsletter-form input {
+  min-width: 0;
+  background-color: var(--elzora-warm-ivory);
+  border: 1px solid var(--elzora-dusty-rose);
+  font-size: 13px;
+  padding: 11px 12px;
+}
+
+.newsletter-form input:focus {
+  box-shadow: none;
+  border-color: var(--elzora-dusty-rose);
+}
+
+.newsletter-button {
+  background-color: var(--elzora-dusty-rose);
+  color: var(--elzora-dark-wine);
+  border: 1px solid var(--elzora-dusty-rose);
+  padding: 10px 15px;
+  transition: 0.3s ease;
+}
+
+.newsletter-button:hover {
+  background-color: var(--elzora-warm-ivory);
+  color: var(--elzora-dark-wine);
+}
+
+.newsletter-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+  .newsletter-form {
+    max-width: 100%;
+  }
+}

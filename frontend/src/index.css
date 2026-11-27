@@ -1,0 +1,159 @@
+:root {
+  --elzora-burgundy: #702D3B;
+  --elzora-dark-wine: #401D29;
+  --elzora-dusty-rose: #D5A9A7;
+  --elzora-soft-blush: #EAD5D1;
+  --elzora-warm-ivory: #FAF5F0;
+  --elzora-white: #FFFFFF;
+  --elzora-text: #2B1B20;
+  --elzora-muted: #6E5B61;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--elzora-warm-ivory);
+  color: var(--elzora-text);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, .font-serif {
+  font-family: 'Playfair Display', serif;
+  color: var(--elzora-dark-wine);
+}
+
+/* Buttons */
+.btn-elzora {
+  background-color: var(--elzora-burgundy);
+  color: var(--elzora-white);
+  border: 1px solid var(--elzora-burgundy);
+  border-radius: 8px;
+  padding: 0.6rem 1.4rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-elzora:hover {
+  background-color: var(--elzora-dark-wine);
+  border-color: var(--elzora-dark-wine);
+  color: var(--elzora-white);
+  transform: translateY(-1px);
+}
+
+.btn-elzora-outline {
+  background-color: transparent;
+  color: var(--elzora-burgundy);
+  border: 1.5px solid var(--elzora-burgundy);
+  border-radius: 8px;
+  padding: 0.55rem 1.35rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-elzora-outline:hover {
+  background-color: var(--elzora-burgundy);
+  color: var(--elzora-white);
+}
+
+/* Product Cards */
+.elzora-card {
+  background-color: var(--elzora-white);
+  border: 1px solid rgba(213, 169, 167, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.elzora-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(64, 29, 41, 0.08);
+}
+
+.elzora-card-img-wrap {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+  background-color: var(--elzora-soft-blush);
+}
+
+.elzora-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.elzora-card:hover .elzora-card-img-wrap img {
+  transform: scale(1.05);
+}
+
+.badge-elzora {
+  background-color: var(--elzora-soft-blush);
+  color: var(--elzora-dark-wine);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+/* Dual Price Range Slider */
+.range-container {
+  position: relative;
+  height: 26px;
+}
+
+.range-track-bg {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--elzora-soft-blush);
+  border-radius: 10px;
+}
+
+.range-container input[type='range'] {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  margin: 0;
+}
+
+.range-container input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  background: var(--elzora-burgundy);
+  border: 3px solid var(--elzora-white);
+  border-radius: 50%;
+  cursor: grab;
+  margin-top: 2px;
+  box-shadow: 0 0 0 1.5px var(--elzora-burgundy);
+}
+
+.range-container input[type='range']::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  background: var(--elzora-burgundy);
+  border: 3px solid var(--elzora-white);
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: 0 0 0 1.5px var(--elzora-burgundy);
+}
